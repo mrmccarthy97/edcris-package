@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41 Edcris Lane: Application Package</title>
+<style>
+:root{--green:#1f3d2b;--cream:#f4f1ea;--ink:#222}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--cream);color:var(--ink);font:15px/1.4 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;display:flex;flex-direction:column}
+header{background:var(--green);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font:600 17px Georgia,"Times New Roman",serif;margin:0;flex:1 1 220px}
+header a,header button{color:#fff;border:1px solid rgba(255,255,255,.45);background:transparent;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+header a:hover,header button:hover{background:rgba(255,255,255,.15)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:14px 8px;min-height:0;position:relative}
+#book{margin:0 auto}
+@media(max-width:700px){.nav{top:auto;bottom:12px;transform:none;width:40px;height:40px}#prev{left:12px}#next{right:12px}footer{padding-bottom:60px}}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:var(--green);color:#fff;font-size:22px;cursor:pointer;opacity:.9;z-index:5}
+.nav:disabled{opacity:.25;cursor:default}#prev{left:8px}#next{right:8px}
+footer{padding:8px 16px 12px;text-align:center;font-size:13px;color:#555}
+#count{font-size:13px;color:#fff}
+</style></head><body>
+<header><h1>41 Edcris Lane: Application Package</h1><span id="count">Page 1 of 23</span><button id="full" type="button">Open this page full size</button><a href="41_Edcris_Application_Package.pdf" download>Download PDF</a></header>
+<main><button class="nav" id="prev" aria-label="Previous page">&#8249;</button><div id="book" aria-label="Flipbook"></div><button class="nav" id="next" aria-label="Next page">&#8250;</button></main>
+<footer>Use the arrows, your keyboard, or swipe to turn pages. Prepared by McCarthy Management, Inc. on behalf of the owner. Matthew McCarthy, 631-461-6694, matt@thomasjmccarthy.com</footer>
+<script src="page-flip.browser.js"></script>
+<script>
+const N=23;const imgs=Array.from({length:N},(_,i)=>'p-'+String(i+1).padStart(2,'0')+'.jpg');
+const bk=document.getElementById('book');(function(){const h=Math.max(innerHeight-(innerWidth<=700?260:170),300);const w=Math.min(1100,innerWidth-16,h*1100/850);bk.style.width=w+'px';bk.style.height=(w*850/1100)+'px'})();
+const flip=new St.PageFlip(document.getElementById('book'),{width:1100,height:850,size:'stretch',minWidth:800,maxWidth:1100,minHeight:464,maxHeight:850,showCover:false,usePortrait:true,maxShadowOpacity:.45,mobileScrollSupport:false,flippingTime:700,drawShadow:true});
+flip.loadFromImages(imgs);
+const $=id=>document.getElementById(id);
+function upd(){const i=flip.getCurrentPageIndex();$('count').textContent='Page '+(i+1)+' of '+N;$('prev').disabled=i<=0;$('next').disabled=i>=N-1;history.replaceState(null,'','#p'+(i+1))}
+flip.on('flip',upd);flip.on('init',upd);
+$('prev').onclick=()=>flip.flipPrev();$('next').onclick=()=>flip.flipNext();
+$('full').onclick=()=>window.open(imgs[flip.getCurrentPageIndex()],'_blank');
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev()});
+const m=/^#p(\d+)$/.exec(location.hash);if(m){flip.on('init',()=>flip.turnToPage(Math.min(Math.max(+m[1]-1,0),N-1)))}
+</script></body></html>
